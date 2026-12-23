@@ -13,43 +13,51 @@
     echo "<p>My age is $age years.</p>";
     echo "<p>Age calculated: (10 + 9 - 1) * 2 / 2 + 2 ** 2 % 3 = $calculatedAge years</p>";
 
-    echo "<p>Legal age status: ";
+    echo "<h2>Logical Operators</h2>";
     switch (true) {
         case $age == $legalAge:
-            echo "You are exactly the legal age.";
-            break;
-        default:
-            if ($age != $legalAge) {
-                if ($age < $legalAge) {
-                    echo "You are below the legal age.";
-                } else if ($age > $legalAge) {
-                    echo "You are above the legal age.";
-                }
+            $legalAgeStatus = "You are exactly the legal age.";
+            if ($age < 0 or $age == 0) {
+                $ageReasonableness = "An age of zero or less is not valid.";
+            } else if ($age > 200) {
+                $ageReasonableness = "An age over 200 is not a realistic human age.";
+            } else if ($age > 100 and $age <= 200) {
+                $ageReasonableness = "This age is over 100. It is possible, but unusually high.";
+            } else {
+                $ageReasonableness = "This age is within a plausible human range.";
             }
             break;
-    }
-    echo "</p>";
-
-    echo "<h2>Logical Operators</h2>";
-    echo "<p>Age reasonableness: ";
-    switch (true) {
         case ($age < 0 or $age == 0):
-            echo "An age of zero or less is not valid.";
+            $legalAgeStatus = "You are below the legal age.";
+            $ageReasonableness = "An age of zero or less is not valid.";
             break;
         case $age > 200:
-            echo "An age over 200 is not a realistic human age.";
+            $legalAgeStatus = "You are above the legal age.";
+            $ageReasonableness = "An age over 200 is not a realistic human age.";
             break;
         case ($age > 100 and $age <= 200):
-            echo "This age is over 100. It is possible, but unusually high.";
+            if ($age < $legalAge) {
+                $legalAgeStatus = "You are below the legal age.";
+            } else {
+                $legalAgeStatus = "You are above the legal age.";
+            }
+            $ageReasonableness = "This age is over 100. It is possible, but unusually high.";
             break;
         case ($age > 0 and $age <= 100):
-            echo "This age is within a plausible human range.";
+            if ($age < $legalAge) {
+                $legalAgeStatus = "You are below the legal age.";
+            } else {
+                $legalAgeStatus = "You are above the legal age.";
+            }
+            $ageReasonableness = "This age is within a plausible human range.";
             break;
         default:
-            echo "The age could not be evaluated.";
+            $legalAgeStatus = "The age could not be evaluated.";
+            $ageReasonableness = "The age could not be evaluated.";
             break;
     }
-    echo "</p>";
+    echo "<p>Legal age status: $legalAgeStatus</p>";
+    echo "<p>Age reasonableness: $ageReasonableness</p>";
     ?>
 
 </body>
